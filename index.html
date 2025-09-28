@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #0f0f23 0%, #1a1a3a 25%, #2d1b69 50%, #8b2d8b 75%, #d946ef 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 200px 200px;
+            animation: twinkle 4s ease-in-out infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        .flowers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .flower {
+            position: absolute;
+            font-size: 3rem;
+            animation: bloom 8s ease-in-out infinite;
+            opacity: 0;
+            filter: drop-shadow(0 0 10px rgba(255, 107, 157, 0.5));
+        }
+        
+        .flower:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .flower:nth-child(2) { top: 20%; right: 10%; animation-delay: 1.5s; }
+        .flower:nth-child(3) { top: 60%; left: 8%; animation-delay: 3s; }
+        .flower:nth-child(4) { bottom: 20%; right: 15%; animation-delay: 4.5s; }
+        .flower:nth-child(5) { bottom: 40%; left: 20%; animation-delay: 2s; }
+        .flower:nth-child(6) { top: 40%; left: 5%; animation-delay: 3.5s; }
+        .flower:nth-child(7) { top: 30%; right: 5%; animation-delay: 1s; }
+        .flower:nth-child(8) { bottom: 10%; left: 10%; animation-delay: 5s; }
+        .flower:nth-child(9) { bottom: 50%; right: 8%; animation-delay: 2.5s; }
+        .flower:nth-child(10) { top: 70%; right: 20%; animation-delay: 4s; }
+        
+        @keyframes bloom {
+            0% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg); 
+            }
+            20% { 
+                opacity: 1; 
+                transform: scale(0.5) rotate(45deg); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1) rotate(180deg); 
+            }
+            80% { 
+                opacity: 1; 
+                transform: scale(1.1) rotate(270deg); 
+            }
+            100% { 
+                opacity: 0.8; 
+                transform: scale(1) rotate(360deg); 
+            }
+        }
+        
+        .card-container {
+            position: relative;
+            z-index: 10;
+            perspective: 1000px;
+        }
+        
+        .card {
+            width: 350px;
+            height: 500px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            margin: 20px;
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .card-front {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 107, 157, 0.5);
+        }
+        
+        .card-back {
+            background: rgba(255, 255, 255, 0.05);
+            transform: rotateY(180deg);
+            border: 2px solid rgba(255, 107, 157, 0.5);
+            text-align: center;
+            overflow-y: auto;
+        }
+        
+        .envelope {
+            font-size: 4rem;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 107, 157, 0.7));
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .card-front h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+        }
+        
+        .card-front p {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.5;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.7);
+        }
+        
+        .click-hint {
+            position: absolute;
+            bottom: 15px;
+            font-size: 0.9rem;
+            color: #ff6b9d;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .card-back h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 107, 157, 0.8);
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #f0f0f0;
+            text-align: left;
+            max-height: 380px;
+            overflow-y: auto;
+            text-shadow: 0 0 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .letter-content p {
+            margin-bottom: 15px;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ff6b9d;
+            margin-top: 20px;
+            text-align: right;
+            text-shadow: 0 0 10px rgba(255, 107, 157, 0.8);
+        }
+        
+        .shooting-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, #ffffff, #ff6b9d);
+            border-radius: 50%;
+            animation: shoot 3s linear infinite;
+        }
+        
+        .shooting-star:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .shooting-star:nth-child(2) { top: 20%; left: 80%; animation-delay: 1s; }
+        .shooting-star:nth-child(3) { top: 70%; left: 20%; animation-delay: 2s; }
+        
+        @keyframes shoot {
+            0% {
+                transform: translateX(-100px) translateY(-100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(200px) translateY(200px);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                width: 300px;
+                height: 450px;
+            }
+            
+            .flower {
+                font-size: 2.5rem;
+            }
+            
+            .card-front h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card-back h2 {
+                font-size: 2rem;
+            }
+            
+            .letter-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="flowers">
+        <div class="flower">🌸</div>
+        <div class="flower">🌺</div>
+        <div class="flower">🌷</div>
+        <div class="flower">🌹</div>
+        <div class="flower">🌻</div>
+        <div class="flower">🌼</div>
+        <div class="flower">🌸</div>
+        <div class="flower">🌺</div>
+        <div class="flower">🌷</div>
+        <div class="flower">🌹</div>
+    </div>
+    
+    <div class="shooting-stars">
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+    
+    <div class="card-container">
+        <div class="card" id="birthdayCard">
+            <div class="card-front">
+                <div class="envelope">💌</div>
+                <h1>¡Tienes una carta especial!</h1>
+                <p>Sé que no hablamos mucho, pero hay algo que quería decirte en tu día especial...</p>
+                <div class="click-hint">✨ Haz clic para abrir ✨</div>
+            </div>
+            
+            <div class="card-back">
+                <h2>Feliz Cumpleaños 🎂</h2>
+                <div class="letter-content">
+                    <p>Hola! Sé que mi felicitación llega un poco tarde y que no somos de hablar seguido, pero quería tomarme un momento para desearte lo mejor en tu cumpleaños.</p>
+                    
+                    <p>Aunque no tengamos mucho contacto, siempre me has parecido una persona genuina y especial. Esas pocas veces que hemos platicado me han demostrado que tienes un corazón bueno y una personalidad que vale la pena conocer.</p>
+                    
+                    <p>A veces la vida nos mantiene ocupados y perdemos el contacto con personas que realmente apreciamos. Pero eso no significa que no pensemos en ellas o que no nos importen.</p>
+                    
+                    <p>Espero sinceramente que este nuevo año de vida esté lleno de cosas buenas para ti. Que logres todo lo que te propones, que tengas momentos de alegría, y que siempre encuentres razones para sonreír.</p>
+                    
+                    <p>Quizás algún día tengamos la oportunidad de platicar más.Mientras tanto, quiero que sepas que me da gusto saber que estás bien y que celebras un año más de vida.</p>
+                    
+                    <p>¡Feliz cumpleaños! Que sea un día increíble para ti. 🎉</p>
+                </div>
+                <div class="signature">Con buenos deseos,<br>Un amigo que te aprecia ⭐</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const card = document.getElementById('birthdayCard');
+        
+        card.addEventListener('click', function() {
+            this.classList.toggle('flipped');
+        });
+        
+        // Agregar efecto de estrellas al hacer clic
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.card')) {
+                createStars(e.pageX, e.pageY);
+            }
+        });
+        
+        function createStars(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const star = document.createElement('div');
+                star.innerHTML = '⭐';
+                star.style.position = 'fixed';
+                star.style.left = x + 'px';
+                star.style.top = y + 'px';
+                star.style.fontSize = '1rem';
+                star.style.pointerEvents = 'none';
+                star.style.zIndex = '1000';
+                star.style.animation = 'starAnimation 1.5s ease-out forwards';
+                
+                const angle = (i * 45) * (Math.PI / 180);
+                const distance = 60;
+                const endX = x + Math.cos(angle) * distance;
+                const endY = y + Math.sin(angle) * distance;
+                
+                star.style.setProperty('--endX', endX + 'px');
+                star.style.setProperty('--endY', endY + 'px');
+                
+                document.body.appendChild(star);
+                
+                setTimeout(() => {
+                    star.remove();
+                }, 1500);
+            }
+        }
+        
+        // CSS para la animación de las estrellas
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes starAnimation {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(calc(var(--endX) - var(--startX, 0px)), calc(var(--endY) - var(--startY, 0px))) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
